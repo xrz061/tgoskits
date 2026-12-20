@@ -1,4 +1,5 @@
 mod lifecycle;
+mod queue;
 
 use std::{
     println,
@@ -22,6 +23,7 @@ pub fn run() -> crate::TestResult {
     test_deadline_wait();
     test_blocked_deadline_order();
     test_wait_timeout_until();
+    queue::run();
     test_release_all_runtime_tasks();
     Ok(())
 }
