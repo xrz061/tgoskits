@@ -142,6 +142,22 @@ cfg_task! {
         task_result(thread.set_policy(policy), "set current task policy")
     }
 
+    pub fn ax_current_policy() -> crate::ApiResult<SchedulePolicy> {
+        let thread = task_result(
+            ax_runtime::task::thread::current::current_thread_handle(),
+            "read current task handle",
+        )?;
+        Ok(thread.base_policy())
+    }
+
+    pub fn ax_current_effective_policy() -> crate::ApiResult<SchedulePolicy> {
+        let thread = task_result(
+            ax_runtime::task::thread::current::current_thread_handle(),
+            "read current task handle",
+        )?;
+        Ok(thread.effective_policy())
+    }
+
     #[track_caller]
     pub fn ax_set_current_affinity(cpumask: AxCpuMask) -> crate::ApiResult {
         let affinity = task_affinity(cpumask)?;

@@ -146,6 +146,11 @@ pub mod task {
         /// rejected and validation or admission errors from the scheduler are
         /// returned to the caller.
         pub fn ax_set_current_policy(policy: SchedulePolicy) -> crate::ApiResult;
+        /// Returns the base scheduling policy of the current task.
+        pub fn ax_current_policy() -> crate::ApiResult<SchedulePolicy>;
+        /// Returns the effective scheduling policy of the current task,
+        /// including any active priority-inheritance boost.
+        pub fn ax_current_effective_policy() -> crate::ApiResult<SchedulePolicy>;
         /// Sets the cpu affinity of the current task.
         #[track_caller]
         pub fn ax_set_current_affinity(cpumask: AxCpuMask) -> crate::ApiResult;

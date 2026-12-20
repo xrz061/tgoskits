@@ -1,3 +1,4 @@
+mod deadline;
 mod round_robin;
 mod tick_accounting;
 
@@ -375,6 +376,9 @@ pub fn run() -> crate::TestResult {
     higher_priority_wake_preempts_current();
     preempted_rt_donor_is_pushed_to_a_lower_priority_cpu(cpu_count);
     promoted_fifo_keeps_running_after_one_period()?;
+    set_current_thread_affinity(CpuSet::all(cpu_count))
+        .expect("RT test owner must restore full affinity");
+    deadline::run(cpu_count);
     set_current_thread_affinity(CpuSet::all(cpu_count))
         .expect("RT test owner must restore full affinity");
     Ok(())

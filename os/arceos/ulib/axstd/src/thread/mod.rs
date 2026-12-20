@@ -14,6 +14,22 @@ pub fn set_current_policy(policy: api::SchedulePolicy) -> crate::StdResult {
     Ok(api::ax_set_current_policy(policy)?)
 }
 
+/// Returns the base scheduling policy of the current thread.
+///
+/// See [`ax_api::task::ax_current_policy`] for context and error semantics.
+pub fn current_policy() -> crate::StdResult<api::SchedulePolicy> {
+    Ok(api::ax_current_policy()?)
+}
+
+/// Returns the effective scheduling policy of the current thread, including any
+/// active priority-inheritance boost.
+///
+/// See [`ax_api::task::ax_current_effective_policy`] for context and error
+/// semantics.
+pub fn current_effective_policy() -> crate::StdResult<api::SchedulePolicy> {
+    Ok(api::ax_current_effective_policy()?)
+}
+
 /// Current thread gives up the CPU time voluntarily, and switches to another
 /// ready thread.
 #[track_caller]
