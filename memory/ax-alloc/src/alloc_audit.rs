@@ -10,9 +10,10 @@
 
 use core::{
     alloc::{GlobalAlloc, Layout},
-    sync::atomic::{AtomicU64, AtomicUsize, Ordering},
+    sync::atomic::{AtomicUsize, Ordering},
 };
 
+use ax_atomic64::AtomicU64;
 use ax_sync::{PreemptGuard, PreemptIrqSaveGuard};
 
 /// Number of scopes active on any CPU; the record hook counts while it is

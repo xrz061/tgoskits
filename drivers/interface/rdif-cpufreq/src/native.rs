@@ -7,11 +7,9 @@
 //! device-tree properties.
 
 use alloc::{format, string::String, sync::Arc, vec::Vec};
-use core::{
-    fmt,
-    sync::atomic::{AtomicU64, Ordering},
-};
+use core::{fmt, sync::atomic::Ordering};
 
+use ax_atomic64::AtomicU64;
 use ax_sync::RawSpinLock;
 
 pub use crate::DomainId;

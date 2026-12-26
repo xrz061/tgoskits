@@ -13,6 +13,7 @@ license = "Apache-2.0"
 smp = []
 
 [dependencies]
+ax-atomic64.workspace = true
 ax-memory-addr = { workspace = true }
 ax-lazyinit.workspace = true
 bitflags.workspace = true

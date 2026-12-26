@@ -5,8 +5,10 @@ use core::{
     fmt,
     mem::MaybeUninit,
     ptr::NonNull,
-    sync::atomic::{AtomicU8, AtomicU64, Ordering},
+    sync::atomic::{AtomicU8, Ordering},
 };
+
+use ax_atomic64::AtomicU64;
 
 use super::entry::{FastReleaseAttempt, try_release_current_owner_word};
 use crate::thread::{ParkTicket, ThreadHandle};

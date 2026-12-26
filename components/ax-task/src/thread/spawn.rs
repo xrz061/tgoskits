@@ -20,7 +20,11 @@ use crate::{
 };
 
 /// Default usable stack size for portable kernel service threads.
+#[cfg(target_pointer_width = "64")]
 pub const DEFAULT_KERNEL_THREAD_STACK_SIZE: usize = 256 * 1024;
+/// Default usable stack size for portable kernel service threads on 32-bit targets.
+#[cfg(not(target_pointer_width = "64"))]
+pub const DEFAULT_KERNEL_THREAD_STACK_SIZE: usize = 16 * 1024;
 
 /// Configuration shared by kernel and user execution contexts.
 #[derive(Debug)]

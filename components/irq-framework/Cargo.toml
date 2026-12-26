@@ -10,6 +10,7 @@ keywords = ["irq", "interrupt", "no-std", "kernel"]
 categories = ["no-std", "os"]
 
 [dependencies]
+ax-atomic64.workspace = true
 thiserror.workspace = true
 
 [features]

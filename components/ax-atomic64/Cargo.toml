@@ -1,0 +1,11 @@
+[package]
+name = "ax-atomic64"
+version = "0.1.0"
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Portable 64-bit atomics for targets without native 64-bit atomic instructions"
+
+[target.'cfg(not(target_has_atomic = "64"))'.dependencies]
+portable-atomic = { version = "1.15.0", default-features = false, features = ["fallback"] }

@@ -1,7 +1,8 @@
 //! Cache, TLB, and modified-text synchronization helpers.
 
-use core::sync::atomic::{AtomicU32, AtomicU64, AtomicUsize, Ordering};
+use core::sync::atomic::{AtomicU32, AtomicUsize, Ordering};
 
+use ax_atomic64::AtomicU64;
 use ax_cpu::cache::flush_icache_all;
 pub use ax_memory_addr::VirtAddr;
 

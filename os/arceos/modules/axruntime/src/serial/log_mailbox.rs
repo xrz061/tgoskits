@@ -2,8 +2,10 @@ use alloc::{boxed::Box, sync::Arc, vec::Vec};
 use core::{
     cell::UnsafeCell,
     fmt::{self, Write},
-    sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering},
+    sync::atomic::{AtomicBool, AtomicUsize, Ordering},
 };
+
+use ax_atomic64::AtomicU64;
 
 use crate::structured_log::{RuntimeLogContext, write_structured_prefix};
 

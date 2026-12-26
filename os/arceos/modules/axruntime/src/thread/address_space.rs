@@ -1,8 +1,6 @@
 //! Runtime-owned address-space tokens and per-CPU active-mm state.
 
 use alloc::{boxed::Box, sync::Arc};
-#[cfg(feature = "qperf-metrics")]
-use core::sync::atomic::AtomicU64;
 use core::{
     marker::PhantomData,
     mem::align_of,
@@ -10,6 +8,8 @@ use core::{
     sync::atomic::{AtomicBool, AtomicU32, AtomicUsize, Ordering},
 };
 
+#[cfg(feature = "qperf-metrics")]
+use ax_atomic64::AtomicU64;
 use ax_hal::percpu::CpuPin;
 use ax_memory_addr::PhysAddr;
 use ax_task::{

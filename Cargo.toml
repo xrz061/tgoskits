@@ -22,6 +22,7 @@ members = [
     "components/axtest/axtest",
     "components/axtest/axtest_macros",
     "components/cpu-local",
+    "components/ax-atomic64",
     "components/ax-cgroup",
     "components/ax-config",
     "components/ax-lazyinit",
@@ -166,6 +167,7 @@ alsa-pcm-uapi = { version = "0.1", path = "drivers/interface/alsa-pcm-uapi" }
 arm-scmi-rs = { version = "0.1", path = "drivers/firmware/arm-scmi-rs" }
 arm_vgic = { version = "0.6", path = "virtualization/arm_vgic" }
 ax-alloc = { version = "0.9", path = "memory/ax-alloc", default-features = false }
+ax-atomic64 = { version = "0.1", path = "components/ax-atomic64" }
 ax-api = { version = "0.9", path = "os/arceos/api/arceos_api" }
 ax-arm-pl031 = { version = "0.4", path = "drivers/rtc/arm_pl031" }
 cpu-local = { version = "0.4.3", path = "components/cpu-local" }

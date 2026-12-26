@@ -2,9 +2,11 @@
 
 use alloc::{sync::Arc, vec::Vec};
 use core::{
-    sync::atomic::{AtomicU64, AtomicUsize, Ordering, fence},
+    sync::atomic::{AtomicUsize, Ordering, fence},
     time::Duration,
 };
+
+use ax_atomic64::AtomicU64;
 
 use super::{RawSpinLock, WaitOrder, wait::WaitSet};
 use crate::{

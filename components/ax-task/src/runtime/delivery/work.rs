@@ -1,6 +1,8 @@
 //! Sticky notification and single-consumer ownership for deferred task work.
 
-use core::sync::atomic::{AtomicBool, AtomicU8, AtomicU64, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU8, Ordering};
+
+use ax_atomic64::AtomicU64;
 
 use crate::{sync::irq::IrqWaitCell, thread::TaskError};
 

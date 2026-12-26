@@ -860,6 +860,7 @@ dependencies = [
 name = "ax-alloc"
 version = "0.9.2"
 dependencies = [
+ "ax-atomic64",
  "ax-crate-interface",
  "ax-memory-addr",
  "ax-percpu",
@@ -901,6 +902,13 @@ name = "ax-arm-pl031"
 version = "0.4.7"
 dependencies = [
  "chrono",
+]
+
+[[package]]
+name = "ax-atomic64"
+version = "0.1.0"
+dependencies = [
+ "portable-atomic",
 ]
 
 [[package]]
@@ -1142,6 +1150,7 @@ name = "ax-hal"
 version = "0.8.4"
 dependencies = [
  "ax-alloc",
+ "ax-atomic64",
  "ax-config",
  "ax-cpu",
  "ax-lazyinit",
@@ -1331,6 +1340,7 @@ dependencies = [
 name = "ax-plat"
 version = "0.15.0"
 dependencies = [
+ "ax-atomic64",
  "ax-crate-interface",
  "ax-lazyinit",
  "ax-memory-addr",
@@ -1389,6 +1399,7 @@ name = "ax-runtime"
 version = "0.13.5"
 dependencies = [
  "ax-alloc",
+ "ax-atomic64",
  "ax-block",
  "ax-config",
  "ax-cpu",
@@ -1462,6 +1473,7 @@ dependencies = [
 name = "ax-sync"
 version = "0.7.0"
 dependencies = [
+ "ax-atomic64",
  "ax-crate-interface",
 ]
 
@@ -1469,6 +1481,7 @@ dependencies = [
 name = "ax-task"
 version = "0.9.0"
 dependencies = [
+ "ax-atomic64",
  "ax-sched",
  "axpanic",
  "intrusive-collections",
@@ -4746,6 +4759,7 @@ checksum = "007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433"
 name = "irq-framework"
 version = "0.5.0"
 dependencies = [
+ "ax-atomic64",
  "thiserror 2.0.21",
 ]
 
@@ -7120,6 +7134,7 @@ dependencies = [
 name = "rdif-cpufreq"
 version = "0.1.0"
 dependencies = [
+ "ax-atomic64",
  "ax-crate-interface",
  "ax-sync",
  "rdif-base",
@@ -7271,6 +7286,7 @@ name = "rdrive"
 version = "0.25.0"
 dependencies = [
  "acpi",
+ "ax-atomic64",
  "ax-crate-interface",
  "ax-lazyinit",
  "ax-sync",

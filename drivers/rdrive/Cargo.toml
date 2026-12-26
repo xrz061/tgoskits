@@ -13,7 +13,7 @@ version = "0.25.0"
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(axtest)'] }
 
 [dependencies]
-acpi.workspace = true
+ax-atomic64.workspace = true
 ax-sync = { workspace = true }
 ax-lazyinit.workspace = true
 fdt-edit.workspace = true
@@ -36,6 +36,9 @@ rdif-iommu = { workspace = true }
 
 [target.'cfg(target_arch = "x86_64")'.dependencies]
 x86.workspace = true
+
+[target.'cfg(target_has_atomic = "64")'.dependencies]
+acpi.workspace = true
 
 [features]
 # Pull ax-sync's host-test interface for the crate's host-test composition.

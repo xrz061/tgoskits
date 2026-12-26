@@ -1,7 +1,6 @@
-use core::{
-    cell::Cell,
-    sync::atomic::{AtomicU64, Ordering},
-};
+use core::{cell::Cell, sync::atomic::Ordering};
+
+use ax_atomic64::AtomicU64;
 
 use super::{
     FastLockAttempt, FastReleaseAttempt, LockEntry, capture_current_and_prepare_slow,

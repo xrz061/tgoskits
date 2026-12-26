@@ -7,8 +7,10 @@
 
 use core::{
     hint::spin_loop,
-    sync::atomic::{AtomicBool, AtomicU8, AtomicU64, Ordering},
+    sync::atomic::{AtomicBool, AtomicU8, Ordering},
 };
+
+use ax_atomic64::AtomicU64;
 
 use crate::time::{SchedulerClockError, SchedulerClockStability};
 

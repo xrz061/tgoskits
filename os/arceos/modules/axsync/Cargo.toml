@@ -13,4 +13,5 @@ sleep = []
 default = []
 
 [dependencies]
+ax-atomic64.workspace = true
 ax-crate-interface.workspace = true

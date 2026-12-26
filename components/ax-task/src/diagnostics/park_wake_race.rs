@@ -2,9 +2,11 @@
 
 use core::{
     hint::spin_loop,
-    sync::atomic::{AtomicU8, AtomicU64, Ordering},
+    sync::atomic::{AtomicU8, Ordering},
     time::Duration,
 };
+
+use ax_atomic64::AtomicU64;
 
 use crate::{
     runtime::{lock::PreemptScope, task_runtime},

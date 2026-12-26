@@ -1,6 +1,8 @@
 //! Static CPU domains and scheduler-owned exclusive placement.
 
-use core::sync::atomic::{AtomicU64, Ordering};
+use core::sync::atomic::Ordering;
+
+use ax_atomic64::AtomicU64;
 
 use super::*;
 

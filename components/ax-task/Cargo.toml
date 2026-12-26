@@ -17,6 +17,7 @@ lockdep = ["dep:axpanic"]
 smp = []
 
 [dependencies]
+ax-atomic64.workspace = true
 ax-sched.workspace = true
 intrusive-collections = { version = "0.9.7", default-features = false, features = ["alloc"] }
 axpanic = { workspace = true, optional = true }

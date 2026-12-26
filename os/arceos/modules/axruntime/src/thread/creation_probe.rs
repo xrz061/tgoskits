@@ -2,9 +2,10 @@
 
 use core::{
     marker::PhantomData,
-    sync::atomic::{AtomicU8, AtomicU64, Ordering},
+    sync::atomic::{AtomicU8, Ordering},
 };
 
+use ax_atomic64::AtomicU64;
 use ax_task::thread::{TaskError, current};
 
 static OWNER: AtomicU64 = AtomicU64::new(0);

@@ -15,21 +15,45 @@ pub(super) fn validate_environment() -> Result<(), CpuLocalError> {
     Ok(())
 }
 
+#[inline(always)]
+fn read_scratch() -> usize {
+    #[cfg(target_arch = "riscv32")]
+    {
+        registers::read_mscratch()
+    }
+    #[cfg(target_arch = "riscv64")]
+    {
+        registers::read_sscratch()
+    }
+}
+
+#[inline(always)]
+unsafe fn write_scratch(value: usize) {
+    #[cfg(target_arch = "riscv32")]
+    unsafe {
+        registers::write_mscratch(value);
+    }
+    #[cfg(target_arch = "riscv64")]
+    unsafe {
+        registers::write_sscratch(value);
+    }
+}
+
 pub(super) unsafe fn install_cpu_base(area_base: usize, boot_context: usize) {
     // SAFETY: the caller owns offline CPU initialization with traps disabled.
     unsafe {
         if cfg!(kernel_tls) {
-            registers::write_sscratch(area_base);
+            write_scratch(area_base);
         } else {
             registers::write_tp(boot_context);
-            registers::write_sscratch(0);
+            write_scratch(0);
         }
     }
 }
 
 pub(super) unsafe fn read_cpu_base() -> Result<usize, CpuLocalError> {
     if cfg!(kernel_tls) {
-        Ok(registers::read_sscratch())
+        Ok(read_scratch())
     } else {
         let current = registers::read_tp();
         if current == 0 {
