@@ -24,11 +24,34 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
 }
 
 fn gen_selected_platform() -> Result<()> {
-    let crate_name =
-        env::var(PLATFORM_CRATE_ENV).unwrap_or_else(|_| DEFAULT_PLATFORM_CRATE.to_string());
-    let content = selected_platform_source(&crate_name);
+    let content = if let Ok(crate_name) = env::var(PLATFORM_CRATE_ENV) {
+        selected_platform_source(&crate_name)
+    } else if env::var_os("CARGO_FEATURE_DYN_PLAT").is_some() {
+        selected_platform_source(DEFAULT_PLATFORM_CRATE)
+    } else if env::var_os("CARGO_FEATURE_ESP32P4").is_some() {
+        selected_platform_source("axplat_esp32p4")
+    } else {
+        selected_platform_stub_source()
+    };
     let out_dir = PathBuf::from(std::env::var("OUT_DIR").unwrap());
     fs::write(out_dir.join(SELECTED_PLATFORM_NAME), content)
+}
+
+fn selected_platform_stub_source() -> String {
+    quote! {
+        pub mod selected {
+            pub fn boot_stack_bounds(_cpu_id: usize) -> (ax_memory_addr::VirtAddr, usize) {
+                (ax_memory_addr::VirtAddr::from_usize(0), 0)
+            }
+            pub fn has_dma_cache_maintenance() -> bool {
+                false
+            }
+            pub fn try_init_epoch_offset(_epoch_time_nanos: u64) -> bool {
+                false
+            }
+        }
+    }
+    .to_string()
 }
 
 fn selected_platform_source(crate_name: &str) -> String {

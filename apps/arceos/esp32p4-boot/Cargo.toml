@@ -1,0 +1,23 @@
+[package]
+name = "arceos-esp32p4-boot"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+
+[[bin]]
+name = "arceos-esp32p4-boot"
+path = "src/main.rs"
+test = false
+bench = false
+
+[features]
+default = []
+rtos-ipc-tests = []
+
+[target.'cfg(target_arch = "riscv32")'.dependencies]
+ax-alloc = { workspace = true, features = ["global-allocator", "buddy-slab"] }
+ax-hal = { workspace = true, default-features = false, features = ["esp32p4"] }
+ax-log = { workspace = true }
+ax-runtime = { workspace = true, default-features = false, features = ["esp32p4"] }
+ax-task = { workspace = true }
+axplat-esp32p4 = { workspace = true }

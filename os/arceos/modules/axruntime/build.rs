@@ -42,6 +42,7 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
     println!("cargo:rerun-if-env-changed=DWARF");
     println!("cargo:rerun-if-env-changed=AXTEST_COVERAGE");
     println!("cargo:rerun-if-env-changed=CARGO_FEATURE_HOST_TEST");
+    println!("cargo:rerun-if-env-changed=CARGO_FEATURE_ESP32P4");
     let config = ax_config::load_build_env()?;
 
     if cfg!(target_os = "linux") && env::var_os("CARGO_FEATURE_HOST_TEST").is_some() {
@@ -129,7 +130,11 @@ fn axtest_coverage_output_sections() -> &'static str {
     }
 }
 
-fn build_info_source(config: ax_config::RuntimeValues) -> Result<String> {
+fn build_info_source(mut config: ax_config::RuntimeValues) -> Result<String> {
+    if env::var_os("CARGO_FEATURE_ESP32P4").is_some() && env::var_os("AX_TASK_STACK_SIZE").is_none()
+    {
+        config.task_stack_size = 16 * 1024;
+    }
     let arch = env::var("CARGO_CFG_TARGET_ARCH")
         .map_err(|err| std::io::Error::other(format!("CARGO_CFG_TARGET_ARCH is not set: {err}")))?;
     let target = env::var("AX_TARGET").unwrap_or_default();

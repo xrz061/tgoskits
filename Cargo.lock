@@ -385,6 +385,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "arceos-esp32p4-boot"
+version = "0.1.0"
+dependencies = [
+ "ax-alloc",
+ "ax-hal",
+ "ax-log",
+ "ax-runtime",
+ "ax-task",
+ "axplat-esp32p4",
+]
+
+[[package]]
 name = "arceos-helloworld"
 version = "0.1.0"
 dependencies = [
@@ -1160,6 +1172,7 @@ dependencies = [
  "ax-sync",
  "axbacktrace",
  "axplat-dyn",
+ "axplat-esp32p4",
  "cfg-if",
  "cpu-local",
  "fdt-parser",
@@ -1741,6 +1754,19 @@ dependencies = [
  "someboot",
  "somehal",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "axplat-esp32p4"
+version = "0.1.0"
+dependencies = [
+ "ax-lazyinit",
+ "ax-memory-addr",
+ "ax-percpu",
+ "ax-plat",
+ "cpu-local",
+ "irq-framework",
+ "log",
 ]
 
 [[package]]

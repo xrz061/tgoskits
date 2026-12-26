@@ -93,6 +93,8 @@ pub(crate) fn initialize_primary(cpu_id: usize) -> Result<(), TaskError> {
         .with_nohz_full_mask(nohz_full)
         .with_exclusive_cpu_pool(exclusive_pool)
         .with_housekeeping_cpus(housekeeping);
+    #[cfg(feature = "esp32p4")]
+    let config = config.with_thread_capacity(16);
     let capacities = (0..config.cpu_count())
         .map(|cpu| ax_hal::topology::cpu_capacity(cpu).ok_or(TaskError::InvalidConfiguration))
         .collect::<Result<Vec<_>, _>>()?;

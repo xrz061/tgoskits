@@ -8,7 +8,9 @@ repository = "https://github.com/rcore-os/tgoskits"
 version = "0.13.5"
 
 [features]
-default = []
+default = ["dyn-plat"]
+dyn-plat = ["ax-hal/dyn-plat"]
+esp32p4 = ["ax-hal/esp32p4"]
 
 ext-ld = []
 std-compat = []
@@ -83,7 +85,7 @@ ax-fs-ng = {workspace = true, optional = true}
 axfs-backends = {workspace = true, optional = true}
 ax-block = { workspace = true, optional = true }
 axfs-ng-vfs = {workspace = true, optional = true}
-ax-hal = {workspace = true}
+ax-hal = { workspace = true, default-features = false }
 ax-input = {workspace = true, optional = true}
 ax-ipi = {workspace = true, optional = true}
 ax-lazyinit = {workspace = true}

@@ -7,7 +7,7 @@
 /// boot protocol. The current implementation falls back to FDT
 /// `/chosen/bootargs`.
 pub fn bootargs() -> Option<&'static str> {
-    #[cfg(not(any(test, feature = "host-test")))]
+    #[cfg(all(feature = "dyn-plat", not(any(test, feature = "host-test"))))]
     if let Some(bootargs) = axplat_dyn::bootargs() {
         return Some(bootargs);
     }
@@ -24,13 +24,14 @@ pub fn bootargs() -> Option<&'static str> {
 ///
 /// The value proves that no later CPU startup loads the wide boot root. It says
 /// nothing about TLB invalidation on CPUs that already run.
-#[cfg(not(any(test, feature = "host-test")))]
+#[cfg(all(feature = "dyn-plat", not(any(test, feature = "host-test"))))]
 pub fn initial_wb_root_retired() -> bool {
     axplat_dyn::initial_wb_root_retired()
 }
 
-/// Returns false in test and host-test builds, which have no boot CPU startup.
-#[cfg(any(test, feature = "host-test"))]
+/// Returns false in test, host-test, and static-platform builds, which have no
+/// dynamic boot CPU startup root to retire.
+#[cfg(not(all(feature = "dyn-plat", not(any(test, feature = "host-test")))))]
 pub fn initial_wb_root_retired() -> bool {
     false
 }
@@ -51,7 +52,7 @@ pub struct InitramfsRange {
 ///
 /// This accessor only inspects the published boot metadata and does not claim
 /// archive ownership.
-#[cfg(not(any(test, feature = "host-test")))]
+#[cfg(all(feature = "dyn-plat", not(any(test, feature = "host-test"))))]
 pub fn initramfs_range() -> Option<InitramfsRange> {
     axplat_dyn::initramfs_range().map(|range| InitramfsRange {
         start: range.start,
@@ -60,19 +61,20 @@ pub fn initramfs_range() -> Option<InitramfsRange> {
     })
 }
 
-/// Returns `None` in host-test builds, which have no boot host archive.
-#[cfg(any(test, feature = "host-test"))]
+/// Returns `None` in test, host-test, and static-platform builds, which have no
+/// dynamic boot host archive.
+#[cfg(not(all(feature = "dyn-plat", not(any(test, feature = "host-test")))))]
 pub fn initramfs_range() -> Option<InitramfsRange> {
     None
 }
 
 /// Claims the reserved external archive for unpacking and eventual reclamation.
 pub fn take_initramfs_range() -> Option<Initramfs> {
-    #[cfg(not(any(test, feature = "host-test")))]
+    #[cfg(all(feature = "dyn-plat", not(any(test, feature = "host-test"))))]
     {
         axplat_dyn::take_initramfs_range().map(|inner| Initramfs { inner })
     }
-    #[cfg(any(test, feature = "host-test"))]
+    #[cfg(not(all(feature = "dyn-plat", not(any(test, feature = "host-test")))))]
     {
         None
     }
@@ -80,9 +82,9 @@ pub fn take_initramfs_range() -> Option<Initramfs> {
 /// Unique archive ownership, with the platform lifetime kept inside the HAL.
 #[derive(Debug)]
 pub struct Initramfs {
-    #[cfg(not(any(test, feature = "host-test")))]
+    #[cfg(all(feature = "dyn-plat", not(any(test, feature = "host-test"))))]
     inner: axplat_dyn::Initramfs,
-    #[cfg(any(test, feature = "host-test"))]
+    #[cfg(not(all(feature = "dyn-plat", not(any(test, feature = "host-test")))))]
     unavailable: core::convert::Infallible,
 }
 impl Initramfs {
@@ -92,8 +94,8 @@ impl Initramfs {
     /// is alive.
     pub fn bytes(&self) -> &[u8] {
         cfg_select! {
-            any(test, feature = "host-test") => match self.unavailable {},
-            _ => self.inner.bytes(),
+            all(feature = "dyn-plat", not(any(test, feature = "host-test"))) => self.inner.bytes(),
+            _ => match self.unavailable {},
         }
     }
     /// Consumes the archive owner and reports complete pages eligible for
@@ -104,8 +106,10 @@ impl Initramfs {
     /// caller's responsibility.
     pub fn finish(self) -> Option<InitramfsReclaim> {
         cfg_select! {
-            any(test, feature = "host-test") => match self.unavailable {},
-            _ => self.inner.finish().map(|inner| InitramfsReclaim { inner }),
+            all(feature = "dyn-plat", not(any(test, feature = "host-test"))) => {
+                self.inner.finish().map(|inner| InitramfsReclaim { inner })
+            }
+            _ => match self.unavailable {},
         }
     }
 }
@@ -125,9 +129,9 @@ pub enum InitramfsReclaimError {
 #[must_use = "call complete() after allocator acceptance or retain() to record terminal retention"]
 #[derive(Debug)]
 pub struct InitramfsReclaim {
-    #[cfg(not(any(test, feature = "host-test")))]
+    #[cfg(all(feature = "dyn-plat", not(any(test, feature = "host-test"))))]
     inner: axplat_dyn::InitramfsReclaim,
-    #[cfg(any(test, feature = "host-test"))]
+    #[cfg(not(all(feature = "dyn-plat", not(any(test, feature = "host-test")))))]
     unavailable: core::convert::Infallible,
 }
 impl InitramfsReclaim {
@@ -135,14 +139,14 @@ impl InitramfsReclaim {
     /// general allocator.
     pub fn range(&self) -> ax_memory_addr::PhysAddrRange {
         cfg_select! {
-            any(test, feature = "host-test") => match self.unavailable {},
-            _ => {
+            all(feature = "dyn-plat", not(any(test, feature = "host-test"))) => {
                 let range = self.inner.range();
                 ax_memory_addr::PhysAddrRange::from_start_size(
                     (range.start as usize).into(),
                     range.len as usize,
                 )
             }
+            _ => match self.unavailable {},
         }
     }
     /// Commits an accepted archive transfer to the ordinary allocator.
@@ -160,14 +164,14 @@ impl InitramfsReclaim {
         managed: core::num::NonZeroUsize,
     ) -> Result<(), InitramfsReclaimError> {
         cfg_select! {
-            any(test, feature = "host-test") => {
-                let _ = managed;
-                match self.unavailable {}
-            }
-            _ => {
+            all(feature = "dyn-plat", not(any(test, feature = "host-test"))) => {
                 // SAFETY: forwarded from the caller's successful transfer proof.
                 unsafe { self.inner.complete(managed) }
                     .map_err(|_| InitramfsReclaimError::ResourcePoolRetirement)
+            }
+            _ => {
+                let _ = managed;
+                match self.unavailable {}
             }
         }
     }
@@ -179,32 +183,39 @@ impl InitramfsReclaim {
     /// public reclaimed receipt.
     pub fn retain(self) {
         cfg_select! {
-            any(test, feature = "host-test") => match self.unavailable {},
-            _ => self.inner.retain(),
+            all(feature = "dyn-plat", not(any(test, feature = "host-test"))) => self.inner.retain(),
+            _ => match self.unavailable {},
         }
     }
 }
 
 /// Returns the trusted firmware seed captured during early boot.
 pub fn boot_entropy() -> Option<[u8; 32]> {
-    #[cfg(not(any(test, feature = "host-test")))]
+    #[cfg(all(feature = "dyn-plat", not(any(test, feature = "host-test"))))]
     {
         axplat_dyn::boot_entropy()
     }
 
-    #[cfg(any(test, feature = "host-test"))]
+    #[cfg(not(all(feature = "dyn-plat", not(any(test, feature = "host-test")))))]
     {
         None
     }
 }
 
-#[cfg(not(any(test, feature = "host-test")))]
+/// Returns any deferred boot console failure on static platforms (always `None`).
+#[cfg(all(not(feature = "dyn-plat"), not(any(test, feature = "host-test"))))]
+#[doc(hidden)]
+pub fn deferred_boot_console_failure() -> Option<&'static str> {
+    None
+}
+
+#[cfg(all(feature = "dyn-plat", not(any(test, feature = "host-test"))))]
 pub use axplat_dyn::boot_resources;
-#[cfg(not(any(test, feature = "host-test")))]
+#[cfg(all(feature = "dyn-plat", not(any(test, feature = "host-test"))))]
 #[doc(hidden)]
 pub use axplat_dyn::deferred_boot_console_failure;
 /// Reports host archive pages transferred to the general allocator.
-#[cfg(not(any(test, feature = "host-test")))]
+#[cfg(all(feature = "dyn-plat", not(any(test, feature = "host-test"))))]
 pub use axplat_dyn::reclaimed_initramfs;
-#[cfg(not(any(test, feature = "host-test")))]
+#[cfg(all(feature = "dyn-plat", not(any(test, feature = "host-test"))))]
 pub use axplat_dyn::{ExecutionSnapshot, HandoffError, PhysicalRange};

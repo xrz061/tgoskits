@@ -1,0 +1,17 @@
+[package]
+name = "axplat-esp32p4"
+version = "0.1.0"
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Static ArceOS platform support for ESP32-P4 (RV32IMAFC M-mode, CLIC)"
+
+[dependencies]
+ax-lazyinit.workspace = true
+ax-memory-addr.workspace = true
+ax-percpu.workspace = true
+ax-plat.workspace = true
+cpu-local.workspace = true
+irq-framework.workspace = true
+log.workspace = true

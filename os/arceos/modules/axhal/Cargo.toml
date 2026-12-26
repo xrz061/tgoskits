@@ -9,31 +9,31 @@ license.workspace = true
 
 [features]
 smp = [
-    "axplat-dyn/smp",
+    "axplat-dyn?/smp",
     "ax-plat/smp",
 ]
 fp-simd = [
     "ax-cpu/fp-simd",
-    "axplat-dyn/fp-simd",
+    "axplat-dyn?/fp-simd",
 ]
-riscv-thead-mae = ["axplat-dyn/thead-mae"]
-rtc = ["axplat-dyn/rtc"]
-efi = ["axplat-dyn/efi"]
-efi-handoff = ["axplat-dyn/efi-handoff"]
+riscv-thead-mae = ["axplat-dyn?/thead-mae"]
+rtc = ["axplat-dyn?/rtc"]
+efi = ["axplat-dyn?/efi"]
+efi-handoff = ["axplat-dyn?/efi-handoff"]
 paging = [
     "dep:ax-alloc",
     "dep:page-table-generic",
 ]
 # Request kernel TLS; `uspace` takes precedence and disables kernel TLS.
-tls = ["ax-cpu/tls", "cpu-local/tls", "axplat-dyn/tls"]
+tls = ["ax-cpu/tls", "cpu-local/tls", "axplat-dyn?/tls"]
 # Enable userspace support without kernel TLS, including when `tls` is enabled.
 # User-space TLS remains available through the userspace context APIs.
-uspace = ["paging", "ax-cpu/uspace", "cpu-local/uspace", "axplat-dyn/uspace"]
+uspace = ["paging", "ax-cpu/uspace", "cpu-local/uspace", "axplat-dyn?/uspace"]
 hv = [
   "paging",
   "fp-simd",
   "ax-cpu/virtualization",
-  "axplat-dyn/hv",
+  "axplat-dyn?/hv",
 ]
 host-test = [
     "cpu-local/host-test",
@@ -41,7 +41,9 @@ host-test = [
     "ax-sync/host-test",
 ]
 pmu = ["ax-cpu/pmu"]
-default = []
+dyn-plat = ["dep:axplat-dyn"]
+esp32p4 = ["dep:axplat-esp32p4"]
+default = ["dyn-plat"]
 ipi = []
 
 [dependencies]
@@ -59,7 +61,8 @@ ax-sync.workspace = true
 log.workspace = true
 ax-memory-addr.workspace = true
 ax-percpu.workspace = true
-axplat-dyn = { workspace = true, default-features = false }
+axplat-dyn = { workspace = true, default-features = false, optional = true }
+axplat-esp32p4 = { workspace = true, optional = true }
 page-table-generic = { workspace = true, optional = true }
 rdrive.workspace = true
 thiserror.workspace = true
